@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les majorations — exemples commentés</title><style>:root{--prune:#8C1E70;--prune-f:#5E1349;--prune-c:#F4E6EE;--gris:#3C3C3C;--trame:#E8DCE5;--fond:#FAF6F8;--accent:#C77BAA}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--gris);background:var(--fond);line-height:1.5;font-size:15px}
+.bandeau{background:var(--prune-f);color:#fff;padding:22px 28px}.bandeau .marque{font-size:13px;letter-spacing:.04em;opacity:.85}
+.bandeau h1{margin:4px 0 2px;font-size:24px}.bandeau .sous{font-size:14px;opacity:.9}
+main{max-width:920px;margin:0 auto;padding:22px 24px 40px;background:#fff;min-height:60vh}
+h2{color:var(--prune-f);font-size:18px;border-bottom:2px solid var(--prune);padding-bottom:4px;margin:26px 0 12px;page-break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px;page-break-inside:avoid}
+th{background:var(--prune-f);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--trame);padding:7px 9px;vertical-align:top}
+tr:nth-child(even) td{background:var(--fond)}
+ul{margin:6px 0 12px;padding-left:22px}li{margin:3px 0}
+.encadre{border-left:5px solid var(--prune);background:var(--prune-c);padding:10px 14px;margin:14px 0;page-break-inside:avoid}
+.encadre b.t{display:block;color:var(--prune-f);margin-bottom:3px}
+.formule{background:var(--prune-f);color:#fff;border-radius:6px;padding:12px 16px;margin:12px 0;font-family:Georgia,serif;font-size:16px;text-align:center}
+.cas{border:1px solid var(--trame);border-radius:6px;padding:12px 16px 6px;margin:16px 0;page-break-inside:avoid}
+.cas h3{margin:0 0 6px;font-size:16px;color:var(--prune-f)}.cas h3 span{display:inline-block;background:var(--prune);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:8px}
+.cas .enonce{font-style:italic;margin:0 0 8px}.cas ol,.cas ul{margin:4px 0 8px}
+.resultat{background:var(--prune-c);border-radius:4px;padding:7px 11px;font-weight:700;color:var(--prune-f);margin:6px 0 10px}
+.comm{font-size:14px;margin:6px 0 10px}.comm b{color:var(--prune-f)}
+.btn{display:inline-block;background:var(--prune);color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px;font-size:14px;margin:4px 0 8px}
+.btn:hover{background:var(--prune-f)}
+.source{font-size:12px;color:#8A7A85;margin-top:22px}
+footer{text-align:center;font-size:11px;color:#8A7A85;padding:14px}
+@media print{.btn{display:none}body{background:#fff}main{padding:0}}
+@page{size:A4;margin:16mm 14mm 18mm}</style></head><body>
+<div class="bandeau"><div class="marque">TMK Performances</div><h1>Les majorations — exemples commentés</h1><div class="sous">Les fondamentaux de la retraite · Séquence 3</div></div>
+<main>
+<p>Certaines majorations portent sur le <b>nombre de trimestres</b> (durée d'assurance), d'autres sur le <b>montant</b> de la pension. Les exemples ci-dessous supposent une carrière complète (taux plein) et un salaire inférieur au PASS.</p>
+<div class="cas"><h3><span>1</span>La majoration pour enfants</h3><p class="enonce">Madame Pierret perçoit un salaire mensuel brut de 2 100 € tout au long de sa carrière, qu'elle valide entièrement. Elle est mariée et a eu 3 enfants. Quel sera le montant mensuel de sa pension de base ?</p><ul><li>SAM : 2 100 € × 12 = 25 200 €/an (inférieur au PASS de <span data-x="pass" data-f="e0">…</span> : aucun plafonnement).</li><li>Pension au taux plein : <span data-x="taux_plein_base" data-f="p">…</span> × 25 200 = <span data-x="25200*taux_plein_base" data-f="e2">…</span>/an.</li><li>Majoration pour 3 enfants (+ <span data-x="majoration_enfants_taux" data-f="p">…</span>) : <span data-x="25200*taux_plein_base" data-f="e2">…</span> × <span data-x="1+majoration_enfants_taux" data-f="n">…</span> = <span data-x="round(25200*taux_plein_base*(1+majoration_enfants_taux),2)" data-f="e2">…</span>/an.</li></ul><div class="resultat">Pension de base majorée : <span data-x="round(25200*taux_plein_base*(1+majoration_enfants_taux),2)" data-f="e2">…</span>/an, soit <span data-x="round(25200*taux_plein_base*(1+majoration_enfants_taux)/12,2)" data-f="e2">…</span>/mois</div><p class="comm"><b>Commentaire.</b> La majoration pour enfants s'applique dès 3 enfants et porte sur le montant de la pension de base. Le statut « mariée » est neutre pour sa pension personnelle : il ne jouerait que pour une éventuelle réversion.</p></div><div class="cas"><h3><span>2</span>Les majorations de trimestres (maternité et éducation)</h3><p class="enonce">Madame Durand a eu 2 enfants, nés après 2010. De combien de trimestres sa durée d'assurance peut-elle être majorée ?</p><ul><li>Par enfant : <span data-x="majoration_trimestres_maternite" data-f="n">…</span> trimestres (maternité, à la mère) + <span data-x="majoration_trimestres_education" data-f="n">…</span> trimestres (éducation) = <span data-x="majoration_trimestres_maternite+majoration_trimestres_education" data-f="n">…</span> trimestres.</li><li>Pour 2 enfants : 2 × <span data-x="majoration_trimestres_maternite+majoration_trimestres_education" data-f="n">…</span> = <span data-x="2*(majoration_trimestres_maternite+majoration_trimestres_education)" data-f="n">…</span> trimestres.</li><li>Sur les trimestres d'éducation de chaque enfant, la moitié revient d'office à la mère ; l'autre moitié est partageable avec le père.</li></ul><div class="resultat">Majoration : <span data-x="2*(majoration_trimestres_maternite+majoration_trimestres_education)" data-f="n">…</span> trimestres, dont <span data-x="majoration_trimestres_education" data-f="n">…</span> partageables entre les parents</div><p class="comm"><b>Commentaire.</b> Ces majorations portent sur le nombre de trimestres, et non sur le montant. Elles aident à atteindre la durée requise et à éviter la décote.</p></div><div class="cas"><h3><span>3</span>La surcote</h3><p class="enonce">Monsieur Martin a une carrière complète. Il choisit de travailler 6 trimestres de plus après l'âge légal. Son salaire annuel moyen est de 24 000 €.</p><ul><li>Pension au taux plein : <span data-x="taux_plein_base" data-f="p">…</span> × 24 000 = <span data-x="24000*taux_plein_base" data-f="e2">…</span>/an.</li><li>Surcote : 6 × <span data-x="surcote_taux_par_trimestre" data-f="p">…</span> = + <span data-x="6*surcote_taux_par_trimestre" data-f="p">…</span>.</li><li>Pension majorée : <span data-x="24000*taux_plein_base" data-f="e2">…</span> × <span data-x="1+6*surcote_taux_par_trimestre" data-f="n">…</span> = <span data-x="round(24000*taux_plein_base*(1+6*surcote_taux_par_trimestre),2)" data-f="e2">…</span>/an.</li></ul><div class="resultat">Pension avec surcote : <span data-x="round(24000*taux_plein_base*(1+6*surcote_taux_par_trimestre),2)" data-f="e2">…</span>/an, soit <span data-x="round(24000*taux_plein_base*(1+6*surcote_taux_par_trimestre)/12,2)" data-f="e2">…</span>/mois</div><p class="comm"><b>Commentaire.</b> La surcote récompense la poursuite d'activité au-delà de l'âge légal, la durée requise étant déjà atteinte : + <span data-x="surcote_taux_par_trimestre" data-f="p">…</span> par trimestre accompli.</p></div><div class="cas"><h3><span>4</span>La majoration pour tierce personne</h3><p class="enonce">Monsieur Léon part à la retraite au titre de l'inaptitude au travail et a besoin de l'aide constante d'une tierce personne (condition remplie avant <span data-x="age_taux_plein_automatique" data-f="n">…</span> ans). Son salaire annuel moyen est de 21 600 €.</p><ul><li>Pension au taux plein : <span data-x="taux_plein_base" data-f="p">…</span> × 21 600 = <span data-x="21600*taux_plein_base" data-f="e2">…</span>/an.</li><li>Majoration pour tierce personne : + <span data-x="majoration_tierce_personne_taux" data-f="p">…</span> → <span data-x="21600*taux_plein_base" data-f="e2">…</span> × <span data-x="1+majoration_tierce_personne_taux" data-f="n">…</span>.</li></ul><div class="resultat">Pension majorée : <span data-x="round(21600*taux_plein_base*(1+majoration_tierce_personne_taux),2)" data-f="e2">…</span>/an, soit <span data-x="round(21600*taux_plein_base*(1+majoration_tierce_personne_taux)/12,2)" data-f="e2">…</span>/mois</div><p class="comm"><b>Commentaire.</b> Cette majoration est soumise à des conditions strictes : retraite attribuée au titre de l'inaptitude au travail (ou substituée à une pension d'invalidité) et besoin de l'aide constante d'une tierce personne, avant <span data-x="age_taux_plein_automatique" data-f="n">…</span> ans.</p></div><div class="encadre"><b class="t">À retenir</b>Les majorations de trimestres (maternité, éducation) agissent sur la <b>durée d'assurance</b> ; les majorations de pension (enfants, tierce personne, surcote) agissent sur le <b>montant</b>.</div>
+<p class="source">Montants et taux calculés à l'ouverture de la page (<span id="src">valeurs embarquées</span>).</p></main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+const SB_URL="https://ibkvyjlglwufxvzxnysa.supabase.co", SB_KEY="sb_publishable_xUfZHSOHf4TnBRRyzU_qJA_TcXIMSKX", P={"pass": 48060, "tns_pass_n1": 47100, "taux_plein_base": 0.5, "decote_point_par_trimestre": 0.00625, "decote_trimestres_max": 20, "age_taux_plein_automatique": 67, "taux_plancher_base": 0.375, "surcote_taux_par_trimestre": 0.0125, "reversion_base_taux": 0.54, "reversion_comp_taux": 0.6, "reversion_base_age_min": 55, "reversion_comp_age_min": 55, "reversion_base_plafond_seul": 25001.6, "reversion_base_plafond_couple": 40002.56, "salaire_reference_point": 20.1877, "valeur_point_agirc_arrco": 1.4587, "coeff_net_vers_brut": 0.77, "per_taux_deduction": 0.1, "per_plancher_coef_pass": 0.1, "per_plafond_coef_pass": 8, "per_tns_taux_1": 0.1, "per_tns_taux_2": 0.15, "per_tns_borne_sup_pass": 8, "per_report_plafond_annees": 5, "per_report_plafond_annees_anterieur": 3, "agirc_arrco_taux_calcul_t1": 0.062, "agirc_arrco_taux_calcul_t2": 0.17, "agirc_arrco_taux_appel": 1.27, "agirc_arrco_t2_plafond_pass": 8, "majoration_enfants_taux": 0.1, "majoration_tierce_personne_taux": 0.4, "orphelin_base_taux": 0.54, "orphelin_comp_taux": 0.5, "majoration_trimestres_maternite": 4, "majoration_trimestres_education": 4, "sam_nb_annees": 25, "duree_ref_2_age_ans": 62, "duree_ref_2_trimestres": 167, "duree_ref_10_trimestres": 172, "duree_ref_13_age_ans": 64};
+let SOURCE='valeurs embarquées';
+const fr=(x,d)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const F={e0:x=>fr(Math.round(x),0)+' €',e2:x=>fr(x,2)+' €',n:x=>Number(x).toLocaleString('fr-FR',{maximumFractionDigits:4}),
+  n0:x=>fr(Math.round(x),0),n2:x=>fr(x,2),n4:x=>fr(x,4),p:x=>Number(+(x*100).toFixed(4)).toLocaleString('fr-FR',{maximumFractionDigits:3})+' %'};
+const round=(x,d=0)=>Math.round(x*10**d)/10**d, least=Math.min, greatest=Math.max, floor=Math.floor;
+function calculer(){
+  document.querySelectorAll('[data-x]').forEach(el=>{
+    try{const f=new Function(...Object.keys(P),'round','least','greatest','floor','return ('+el.dataset.x+');');
+        const v=f(...Object.values(P),round,least,greatest,floor); el.textContent=(F[el.dataset.f]||F.n)(v);}
+    catch(e){el.textContent='—';}
+  });
+  const s=document.getElementById('src'); if(s) s.textContent=SOURCE;
+}
+async function charger(){
+  calculer();
+  try{
+    const tabs=['parametres_parcours','parametres_prevoyance','parametres_epargne','parametres_tns'];
+    const r=await Promise.all(tabs.map(t=>fetch(SB_URL+'/rest/v1/'+t+'?select=cle,valeur&apikey='+encodeURIComponent(SB_KEY)).then(x=>{if(!x.ok)throw 0;return x.json();})));
+    let n=0; r.flat().forEach(o=>{ if(o.cle in P && o.valeur!==null){P[o.cle]=Number(o.valeur);n++;} });
+    try{const g=await fetch(SB_URL+'/rest/v1/duree_reference?select=id,age_legal,age_legal_ref,trimestres,trimestres_ref&apikey='+encodeURIComponent(SB_KEY)).then(x=>{if(!x.ok)throw 0;return x.json();});
+    const age=t=>{const m=/(\d+)\s*ans(?:[^\d]*(\d+)\s*mois)?/.exec(t||'');return m?[+m[1],+(m[2]||0)]:null;};
+    g.forEach(o=>{const b='duree_ref_'+o.id+'_', a=age(o.age_legal), ar=age(o.age_legal_ref);
+      const v={trimestres:o.trimestres,trimestres_ref:o.trimestres_ref,age_ans:a&&a[0],age_mois:a&&a[1],age_ref_ans:ar&&ar[0],age_ref_mois:ar&&ar[1]};
+      for(const k in v){ if((b+k) in P && v[k]!==null && v[k]!==undefined){P[b+k]=Number(v[k]);n++;} }});}catch(e){}
+    if(n) SOURCE='valeurs en vigueur, lues dans les paramètres du parcours';
+  }catch(e){}
+  calculer();
+}
+charger();
+</script></body></html>
